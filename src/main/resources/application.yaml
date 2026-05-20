@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: lovable-clone
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quest_db
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  h2:
+    console:
+      enabled: true
+
+  sql:
+    init:
+      mode: always
+      platform: postgres
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  secret-key: 3r32fkjn23jnr3ngnkjnkjafnsknf23nr3j2nwefkj23rn1k
+
+stripe:
+  api:
+    secret-key: {STRIPE_API_SECRET_KEY}
+  webhook:
+    secret: {STRIPE_API_WEBHOOK_SECRET}
+
+
+
+client:
+  demo-url: http://localhost:8081

@@ -1,0 +1,34 @@
+package com.sandeep.lovable_clone.controller;
+
+import com.sandeep.lovable_clone.dto.auth.*;
+import com.sandeep.lovable_clone.service.AuthService;
+import com.sandeep.lovable_clone.service.UserService;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping(path = "api/auth")
+@FieldDefaults(level = AccessLevel.PRIVATE,makeFinal=true)
+public class AuthController {
+    AuthService authService;
+    UserService userService;
+
+    @PostMapping(path = "/signup")
+    public ResponseEntity<AuthResponse>signup(@RequestBody SignupRequest signupRequest){
+        return ResponseEntity.ok(authService.signup(signupRequest));
+    }
+
+    @PostMapping(path = "/login")
+    public ResponseEntity<AuthResponse>login(@RequestBody LoginRequest loginRequest){
+        return ResponseEntity.ok(authService.login(loginRequest));
+    }
+    @GetMapping(path = "/me")
+    public ResponseEntity<UserProfileResponse>getProfile(){
+        Long id=1L;
+        return ResponseEntity.ok(userService.getProfile(id));
+    }
+}
